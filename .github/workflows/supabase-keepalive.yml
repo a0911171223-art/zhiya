@@ -1,0 +1,33 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # 每 6 天執行一次（避免 7 天休眠）
+    - cron: '0 0 */6 * *'
+  
+  # 允許手動觸發
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Ping Supabase API
+        run: |
+          echo "正在保持 Supabase 活躍..."
+          
+          # 查詢 products 表（輕量級請求）
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/products?select=id&limit=1")
+          
+          echo "Supabase 回應狀態碼: $RESPONSE"
+          
+          if [ "$RESPONSE" -eq 200 ]; then
+            echo "✅ Supabase 保持活躍中"
+          else
+            echo "⚠️ 請檢查 Supabase 連接設定"
+            exit 1
+          fi
