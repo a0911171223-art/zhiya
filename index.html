@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知雅 ZHIYA | 懂生活，自然優雅</title>
+    <meta name="description" content="為成熟世代設計的新中式服飾，融合東方美學、舒適材質與現代版型，讓優雅自然走進日常。">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+                <a href="/" class="logo">
+                    <img src="images/Logo.png" alt="知雅 ZHIYA Logo" class="logo-img">
+                </a>
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="#new-arrivals">新品</a></li>
+                    <li><a href="#women">女裝</a></li>
+                    <li><a href="#men">男裝</a></li>
+                    <li><a href="#scenarios">情境選衣</a></li>
+                    <li><a href="#gift">送禮專區</a></li>
+                    <li><a href="#about">關於知雅</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" aria-label="搜尋">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <button class="icon-btn" aria-label="會員">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </button>
+                <button class="icon-btn cart-btn" aria-label="購物車">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="選單">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 區塊一：首屏主視覺 -->
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-subtitle">歲月，是人生最美的設計師。</div>
+                    <h1 class="hero-title">懂生活，<br>自然優雅。</h1>
+                    <p class="hero-desc">為成熟世代設計的新中式服飾，融合東方美學、舒適材質與現代版型，讓優雅自然走進日常。</p>
+                    <div class="hero-actions">
+                        <a href="#new-arrivals" class="btn btn-primary">探索本季新品</a>
+                        <a href="#about" class="btn btn-secondary">認識知雅</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <img src="images/ZHIYA-Hero-Visual.png" alt="知雅品牌視覺 - 東方美學服飾" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊二：本季主打系列 -->
+        <section class="season" id="new-arrivals">
+            <div class="container">
+                <div class="section-header">
+                    <h2>本季主打系列</h2>
+                    <p>探索本季最新設計，感受東方美學的現代演繹</p>
+                </div>
+                <div class="season-image">
+                    <img src="images/ZHIYA-Season-Selection.png" alt="本季主打系列" class="full-width-img">
+                </div>
+                <div class="season-grid">
+                    <div class="season-item" id="women">
+                        <div class="season-img-placeholder">
+                            <img src="images/women-clothes.png" alt="雲影棉麻系列" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3>雲影棉麻系列</h3>
+                            <p>NT$2,680 起</p>
+                            <div class="color-options">
+                                <button class="color-btn active" data-color="深藍" aria-label="深藍" style="background-color: #1a2744;"></button>
+                                <button class="color-btn" data-color="乳白" aria-label="乳白" style="background-color: #f5f0e6;"></button>
+                                <button class="color-btn" data-color="深綠" aria-label="深綠" style="background-color: #2d4a3e;"></button>
+                            </div>
+                            <span class="color-label">已選擇：<span class="selected-color">深藍</span></span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart-btn" data-name="雲影棉麻系列" data-price="2680">加入購物車</button>
+                    </div>
+                    <div class="season-item" id="men">
+                        <div class="season-img-placeholder">
+                            <img src="images/men-clothes.png" alt="水墨印花系列" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3>水墨印花系列</h3>
+                            <p>NT$3,280 起</p>
+                            <div class="color-options">
+                                <button class="color-btn active" data-color="深藍" aria-label="深藍" style="background-color: #1a2744;"></button>
+                                <button class="color-btn" data-color="乳白" aria-label="乳白" style="background-color: #f5f0e6;"></button>
+                                <button class="color-btn" data-color="深綠" aria-label="深綠" style="background-color: #2d4a3e;"></button>
+                            </div>
+                            <span class="color-label">已選擇：<span class="selected-color">深藍</span></span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart-btn" data-name="水墨印花系列" data-price="3280">加入購物車</button>
+                    </div>
+                    <div class="season-item" id="bamboo-jacket">
+                        <div class="season-img-placeholder">
+                            <img src="images/coat.png" alt="竹節紋立領外套" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3>竹節紋立領外套</h3>
+                            <p>NT$4,580 起</p>
+                            <div class="color-options">
+                                <button class="color-btn active" data-color="深藍" aria-label="深藍" style="background-color: #1a2744;"></button>
+                                <button class="color-btn" data-color="乳白" aria-label="乳白" style="background-color: #f5f0e6;"></button>
+                                <button class="color-btn" data-color="深綠" aria-label="深綠" style="background-color: #2d4a3e;"></button>
+                            </div>
+                            <span class="color-label">已選擇：<span class="selected-color">深藍</span></span>
+                            <div class="gender-options">
+                                <button class="gender-btn active" data-gender="女款">女款</button>
+                                <button class="gender-btn" data-gender="男款">男款</button>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary add-to-cart-btn" data-name="竹節紋立領外套" data-price="4580">加入購物車</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊三：依情境選衣 -->
+        <section class="scenarios" id="scenarios">
+            <div class="container">
+                <div class="section-header">
+                    <h2>依情境選衣</h2>
+                    <p>為您的每個日常時刻，找到最合適的優雅</p>
+                </div>
+                <div class="scenarios-grid">
+                    <a href="#" class="scenario-card">
+                        <div class="scenario-img" style="background-color: var(--color-cream)"></div>
+                        <div class="scenario-content">
+                            <h3>日常自在</h3>
+                            <p>舒適透氣，自在出行</p>
+                        </div>
+                    </a>
+                    <a href="#" class="scenario-card">
+                        <div class="scenario-img" style="background-color: var(--color-green)"></div>
+                        <div class="scenario-content">
+                            <h3>旅行穿搭</h3>
+                            <p>輕便優雅，記錄美好</p>
+                        </div>
+                    </a>
+                    <a href="#" class="scenario-card">
+                        <div class="scenario-img" style="background-color: var(--color-sand)"></div>
+                        <div class="scenario-content">
+                            <h3>茶會聚餐</h3>
+                            <p>端莊大氣，展現品味</p>
+                        </div>
+                    </a>
+                    <a href="#" class="scenario-card">
+                        <div class="scenario-img" style="background-color: var(--color-accent)"></div>
+                        <div class="scenario-content">
+                            <h3>節慶正式</h3>
+                            <p>喜慶華麗，氣度不凡</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊四：知雅產品的三項差異 -->
+        <section class="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>知雅產品的三項差異</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 64 64" width="48" height="48" stroke="var(--color-primary)" stroke-width="2" fill="none"><path d="M32 8v48M16 16h32M16 32h32M16 48h32"/></svg>
+                        </div>
+                        <h3>熟齡友善版型</h3>
+                        <p>符合人體工學的剪裁，活動自如不緊繃，展現端莊體態。</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 64 64" width="48" height="48" stroke="var(--color-primary)" stroke-width="2" fill="none"><circle cx="32" cy="32" r="20"/><path d="M32 12c-11.05 0-20 8.95-20 20"/></svg>
+                        </div>
+                        <h3>親膚透氣材質</h3>
+                        <p>嚴選棉、麻、絲等天然纖維，透氣不悶熱，呵護敏感肌膚。</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 64 64" width="48" height="48" stroke="var(--color-primary)" stroke-width="2" fill="none"><rect x="12" y="12" width="40" height="40" rx="4"/><path d="M24 24h16M24 32h16M24 40h8"/></svg>
+                        </div>
+                        <h3>日常可穿的新中式設計</h3>
+                        <p>保留東方美學神韻，簡化繁複細節，融入現代日常穿搭。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊五：顧客實穿 -->
+        <section class="reviews">
+            <div class="container">
+                <div class="section-header">
+                    <h2>顧客實穿</h2>
+                    <p>真實體驗，優雅日常</p>
+                </div>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-avatar" style="background-color: var(--color-green)"></div>
+                        <div class="review-info">
+                            <p class="review-meta">王女士，58歲 / 158cm / 穿著 L 號</p>
+                            <p class="review-text">「這件棉麻外套穿起來非常舒適，版型寬鬆但不顯胖，去參加茶會朋友都說很好看。」</p>
+                            <div class="review-context">情境：茶會聚餐</div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-avatar" style="background-color: var(--color-brown)"></div>
+                        <div class="review-info">
+                            <p class="review-meta">陳女士，62歲 / 162cm / 穿著 XL 號</p>
+                            <p class="review-text">「女兒送我的生日禮物，材質真的很親膚，穿一整天都不會覺得悶熱，很滿意！」</p>
+                            <div class="review-context">情境：日常自在</div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-avatar" style="background-color: var(--color-accent)"></div>
+                        <div class="review-info">
+                            <p class="review-meta">李女士，55歲 / 155cm / 穿著 M 號</p>
+                            <p class="review-text">「新中式設計很特別，既有東方味又不會太 traditional，旅行時穿很適合。」</p>
+                            <div class="review-context">情境：旅行穿搭</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊六：品牌故事摘要 -->
+        <section class="story" id="about">
+            <div class="story-bg"></div>
+            <div class="container story-container">
+                <div class="story-content">
+                    <h2>品牌故事</h2>
+                    <div class="story-meaning">
+                        <div class="meaning-item">
+                            <h3>知</h3>
+                            <p>代表智慧與理解。知曉歲月沉澱的美好，理解身體真正的需求。</p>
+                        </div>
+                        <div class="meaning-item">
+                            <h3>雅</h3>
+                            <p>代表優雅與品味。不張揚的東方美學，在日常中自然流露的氣質。</p>
+                        </div>
+                    </div>
+                    <p class="story-text">知雅相信，每位成熟女性都值得擁有一件既舒適又優雅的服飾。我們以東方美學為靈感，結合現代剪裁，為您打造最自在的穿搭體驗。</p>
+                    <a href="#" class="btn btn-secondary story-btn">了解更多</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊七：送禮入口 -->
+        <section class="gift" id="gift">
+            <div class="container">
+                <div class="gift-content">
+                    <div class="gift-text">
+                        <h2>送給媽媽最溫暖的心意</h2>
+                        <p>為您挑選最適合的禮物，傳達對媽媽的愛與感謝。精緻包裝，附上祝福卡片，讓心意更完整。</p>
+                        <a href="#" class="btn btn-primary">前往送禮專區</a>
+                    </div>
+                    <div class="gift-visual">
+                        <img src="images/ZHIYA-Hero-Visual.png" alt="送禮專區視覺" class="gift-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊八：服務保障 -->
+        <section class="services">
+            <div class="container">
+                <div class="services-grid">
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 64 64" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none"><path d="M48 16H16a4 4 0 0 0-4 4v24a4 4 0 0 0 4 4h32a4 4 0 0 0 4-4V20a4 4 0 0 0-4-4z"/><path d="M32 28v8M28 32h8"/></svg>
+                        </div>
+                        <h4>尺寸諮詢</h4>
+                        <p>專業客服協助您選擇最合適的尺寸</p>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 64 64" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 32l8 8 16-16"/><circle cx="32" cy="32" r="24"/></svg>
+                        </div>
+                        <h4>明確退換貨</h4>
+                        <p>7天鑑賞期，不满意可退換</p>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 64 64" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none"><rect x="12" y="24" width="40" height="24" rx="4"/><path d="M20 24V16a12 12 0 0 1 24 0v8"/></svg>
+                        </div>
+                        <h4>安全付款</h4>
+                        <p>多種安全支付方式，保障交易安全</p>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 64 64" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none"><rect x="8" y="24" width="48" height="24" rx="4"/><path d="M48 32h8l8 8v8h-8"/></svg>
+                        </div>
+                        <h4>配送說明</h4>
+                        <p>全台配送，滿額免運費</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊九：專欄內容 -->
+        <section class="blog" id="blog">
+            <div class="container">
+                <div class="section-header">
+                    <h2>穿搭靈感</h2>
+                    <p>探索更多穿搭技巧與保養知識</p>
+                </div>
+                <div class="blog-grid">
+                    <a href="#" class="blog-card">
+                        <div class="blog-img" style="background-color: var(--color-cream)"></div>
+                        <div class="blog-content">
+                            <span class="blog-tag">穿搭技巧</span>
+                            <h3>熟齡女性的東方美學穿搭指南</h3>
+                            <p>如何運用新中式元素，打造優雅日常穿搭</p>
+                        </div>
+                    </a>
+                    <a href="#" class="blog-card">
+                        <div class="blog-img" style="background-color: var(--color-green)"></div>
+                        <div class="blog-content">
+                            <span class="blog-tag">尺寸指南</span>
+                            <h3>如何選擇最合適的服飾尺寸</h3>
+                            <p>詳細尺寸對照與試穿建議</p>
+                        </div>
+                    </a>
+                    <a href="#" class="blog-card">
+                        <div class="blog-img" style="background-color: var(--color-sand)"></div>
+                        <div class="blog-content">
+                            <span class="blog-tag">保養知識</span>
+                            <h3>天然材質服飾的正確保養方式</h3>
+                            <p>棉、麻、絲材質的清洗與收納技巧</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo footer-logo">
+                        <img src="images/Logo.png" alt="知雅 ZHIYA Logo" class="logo-img" style="filter: invert(1); height: 45px;">
+                    </a>
+                    <p>懂生活，自然優雅。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>購物指南</h4>
+                    <ul>
+                        <li><a href="#new-arrivals">新品上市</a></li>
+                        <li><a href="#women">女裝系列</a></li>
+                        <li><a href="#men">男裝系列</a></li>
+                        <li><a href="#scenarios">情境選衣</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>關於知雅</h4>
+                    <ul>
+                        <li><a href="#about">品牌故事</a></li>
+                        <li><a href="#">門據據點</a></li>
+                        <li><a href="#">聯絡我們</a></li>
+                        <li><a href="#">人才招募</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>客服中心</h4>
+                    <ul>
+                        <li><a href="#">尺寸指南</a></li>
+                        <li><a href="#">退換貨政策</a></li>
+                        <li><a href="#">常見問題</a></li>
+                        <li><a href="#">配送說明</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>關注我們</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="#" aria-label="Line"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 知雅 ZHIYA. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 購物車側邊欄 -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>購物車</h3>
+            <button class="cart-close" id="cart-close" aria-label="關閉購物車">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="cart-body" id="cart-body">
+            <div class="cart-empty">
+                <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <p>購物車是空的</p>
+                <a href="#new-arrivals" class="btn btn-primary cart-shop-btn">開始選購</a>
+            </div>
+        </div>
+        <div class="cart-footer" id="cart-footer" style="display: none;">
+            <div class="cart-total">
+                <span>合計</span>
+                <span class="cart-total-price" id="cart-total-price">NT$0</span>
+            </div>
+            <button class="btn btn-primary cart-checkout-btn">前往結帳</button>
+            <p class="cart-note">結帳享滿額免運費</p>
+        </div>
+    </aside>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

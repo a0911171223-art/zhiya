@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>確認訂單 | 知雅 ZHIYA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .checkout-page {
+            padding-top: 120px;
+            min-height: 100vh;
+        }
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 3rem;
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .checkout-form h2, .checkout-summary h2 {
+            font-family: var(--font-heading);
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .form-group label .required {
+            color: var(--color-accent);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--color-sand);
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(126, 153, 146, 0.15);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .checkout-summary {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--color-sand);
+        }
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        .summary-item-info {
+            flex: 1;
+        }
+        .summary-item-name {
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+        }
+        .summary-item-variant {
+            font-size: 0.85rem;
+            color: #888;
+        }
+        .summary-item-qty {
+            color: #666;
+            margin-right: 1rem;
+        }
+        .summary-item-price {
+            font-weight: 500;
+            color: var(--color-accent);
+        }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            border-top: 2px solid var(--color-text);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .summary-total-price {
+            font-size: 1.4rem;
+            color: var(--color-accent);
+        }
+        .checkout-btn {
+            width: 100%;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+            font-size: 0.95rem;
+        }
+        .back-link:hover {
+            color: var(--color-accent);
+        }
+        .empty-cart-msg {
+            text-align: center;
+            padding: 3rem;
+            color: #888;
+        }
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+        .success-modal.active {
+            display: flex;
+        }
+        .success-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 400px;
+        }
+        .success-content svg {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+        .success-content h2 {
+            margin-bottom: 0.5rem;
+        }
+        .success-content p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        .success-content .order-id {
+            font-family: monospace;
+            background: var(--color-bg);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+            .checkout-summary {
+                position: static;
+                order: -1;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="images/Logo.png" alt="知雅 ZHIYA Logo" class="logo-img">
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html#new-arrivals">新品</a></li>
+                    <li><a href="index.html#women">女裝</a></li>
+                    <li><a href="index.html#men">男裝</a></li>
+                    <li><a href="index.html#scenarios">情境選衣</a></li>
+                    <li><a href="index.html#gift">送禮專區</a></li>
+                    <li><a href="index.html#about">關於知雅</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="checkout-page">
+        <div class="checkout-container">
+            <div class="checkout-form">
+                <a href="index.html" class="back-link">← 返回選購</a>
+                <h2>填寫訂單資料</h2>
+                <form id="checkout-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>姓名 <span class="required">*</span></label>
+                            <input type="text" name="name" required placeholder="請輸入收件人姓名">
+                        </div>
+                        <div class="form-group">
+                            <label>電話 <span class="required">*</span></label>
+                            <input type="tel" name="phone" required placeholder="0912345678">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" name="email" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>收件地址 <span class="required">*</span></label>
+                        <input type="text" name="address" required placeholder="請輸入完整收件地址">
+                    </div>
+                    <div class="form-group">
+                        <label>備註</label>
+                        <textarea name="note" placeholder="如有特殊需求請填寫（選填）"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary checkout-btn" id="submit-btn">確認送出訂單</button>
+                </form>
+            </div>
+            <div class="checkout-summary">
+                <h2>訂單摘要</h2>
+                <div id="summary-items"></div>
+                <div class="summary-total">
+                    <span>合計</span>
+                    <span class="summary-total-price" id="summary-total">NT$0</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 成功彈窗 -->
+    <div class="success-modal" id="success-modal">
+        <div class="success-content">
+            <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" stroke-width="2" fill="none">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 12l3 3 5-5"></path>
+            </svg>
+            <h2>訂單已送出！</h2>
+            <p>感謝您的購買，我們將盡快為您處理</p>
+            <div class="order-id" id="order-id-display"></div>
+            <p style="font-size: 0.85rem; margin-top: 1rem;">請保留此訂單編號以便查詢</p>
+            <a href="index.html" class="btn btn-primary" style="margin-top: 1.5rem;">返回首頁</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 從 localStorage 取得購物車資料
+            const cart = JSON.parse(localStorage.getItem('zhiya_cart') || '[]');
+            const summaryItems = document.getElementById('summary-items');
+            const summaryTotal = document.getElementById('summary-total');
+            const checkoutForm = document.getElementById('checkout-form');
+            const successModal = document.getElementById('success-modal');
+            const orderIdDisplay = document.getElementById('order-id-display');
+            const submitBtn = document.getElementById('submit-btn');
+
+            console.log('購物車資料:', cart);
+
+            // 顯示訂單摘要
+            function renderSummary() {
+                if (cart.length === 0) {
+                    summaryItems.innerHTML = '<p class="empty-cart-msg">購物車是空的</p>';
+                    return;
+                }
+
+                summaryItems.innerHTML = cart.map(item => `
+                    <div class="summary-item">
+                        <div class="summary-item-info">
+                            <div class="summary-item-name">${item.name}</div>
+                            <div class="summary-item-variant">${item.color ? '顏色：' + item.color : ''}${item.variant ? ' / ' + item.variant : ''}</div>
+                        </div>
+                        <span class="summary-item-qty">x${item.qty}</span>
+                        <span class="summary-item-price">NT$${(item.price * item.qty).toLocaleString()}</span>
+                    </div>
+                `).join('');
+
+                const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+                summaryTotal.textContent = `NT$${total.toLocaleString()}`;
+            }
+
+            // 送出訂單
+            checkoutForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                console.log('表單送出');
+
+                if (cart.length === 0) {
+                    alert('購物車是空的，請先選購商品');
+                    return;
+                }
+
+                // 顯示載入狀態
+                submitBtn.disabled = true;
+                submitBtn.textContent = '送出中...';
+
+                const formData = new FormData(checkoutForm);
+                const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+                const orderData = {
+                    name: formData.get('name'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    address: formData.get('address'),
+                    note: formData.get('note'),
+                    totalAmount: totalAmount
+                };
+
+                console.log('訂單資料:', orderData);
+
+                // 送出訂單
+                const result = await window.SupabaseAPI.order.createOrder(orderData, cart);
+                console.log('訂單結果:', result);
+
+                if (result.success) {
+                    // 清空購物車
+                    localStorage.removeItem('zhiya_cart');
+                    
+                    // 顯示成功彈窗
+                    orderIdDisplay.textContent = `訂單編號：${result.orderId}`;
+                    successModal.classList.add('active');
+                } else {
+                    alert('訂單送出失敗，請稍後再試：' + result.error);
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '確認送出訂單';
+                }
+            });
+
+            renderSummary();
+        });
+    </script>
+</body>
+</html>
