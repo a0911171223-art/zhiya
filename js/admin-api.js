@@ -2,7 +2,7 @@
 const SUPABASE_URL = 'https://rhsylzlnwypltcjezsgg.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJoc3lsemxud3lwbHRjamV6c2dnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2Mzk5MTgsImV4cCI6MjEwMTIxNTkxOH0.EawDVE3ShgF2a3wtzXfzD13oMdNUNhJ2hCSbnFbFlF8';
 
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // 狀態對照表
 const statusMap = {
@@ -26,7 +26,7 @@ let currentOrderId = null;
 
 // 載入訂單
 async function loadOrders() {
-    const { data, error } = await supabase
+    const { data, error } = await supabaseClient
         .from('orders')
         .select('*')
         .order('created_at', { ascending: false });
@@ -78,7 +78,7 @@ function updateStats(orders) {
 // 搜尋訂單
 document.getElementById('order-search').addEventListener('input', async (e) => {
     const keyword = e.target.value.toLowerCase();
-    const { data } = await supabase
+    const { data } = await supabaseClient
         .from('orders')
         .select('*')
         .order('created_at', { ascending: false });
@@ -99,7 +99,7 @@ async function viewOrder(orderId) {
     currentOrderId = orderId;
 
     // 取得訂單資料
-    const { data: order, error } = await supabase
+    const { data: order, error } = await supabaseClient
         .from('orders')
         .select('*')
         .eq('id', orderId)
@@ -111,7 +111,7 @@ async function viewOrder(orderId) {
     }
 
     // 取得訂單明細
-    const { data: items } = await supabase
+    const { data: items } = await supabaseClient
         .from('order_items')
         .select('*')
         .eq('order_id', orderId);
@@ -152,7 +152,7 @@ document.getElementById('modal-cancel').addEventListener('click', () => {
 document.getElementById('modal-save').addEventListener('click', async () => {
     const newStatus = document.getElementById('detail-status').value;
 
-    const { error } = await supabase
+    const { error } = await supabaseClient
         .from('orders')
         .update({ status: newStatus })
         .eq('id', currentOrderId);
@@ -171,7 +171,7 @@ document.getElementById('modal-save').addEventListener('click', async () => {
 // 載入會員
 // ============================================
 async function loadMembers() {
-    const { data, error } = await supabase
+    const { data, error } = await supabaseClient
         .from('members')
         .select('*')
         .order('created_at', { ascending: false });
@@ -203,7 +203,7 @@ async function loadMembers() {
 // 載入商品
 // ============================================
 async function loadProducts() {
-    const { data, error } = await supabase
+    const { data, error } = await supabaseClient
         .from('products')
         .select('*');
 
